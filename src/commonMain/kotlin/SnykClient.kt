@@ -1,12 +1,12 @@
 package dev.samoylenko.client.snyk
 
+import dev.mosaify.util.platform.Extensions.readText
+import dev.mosaify.util.platform.PlatformUtils
 import dev.samoylenko.client.snyk.model.request.AggregatedIssuesRequest
 import dev.samoylenko.client.snyk.model.request.CreateNewOrganizationsBody
 import dev.samoylenko.client.snyk.model.request.IgnoreIssueRequest
 import dev.samoylenko.client.snyk.model.request.IgnoreReasonType
 import dev.samoylenko.client.snyk.model.response.*
-import dev.samoylenko.util.platform.Extensions.readText
-import dev.samoylenko.util.platform.PlatformUtils
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.ktor.client.*
 import io.ktor.client.call.*

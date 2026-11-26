@@ -2,11 +2,11 @@
 kotlin = "2.4.21"
 kotlin-logging = "8.0.4"
 kotlinx-coroutines = "1.11.0"
-kotlinx-serialization = "1.11.0"
-ktor = "3.6.0"
+kotlinx-serialization = "1.13.0"
+ktor = "3.6.2"
 logback = "1.6.5"
 maven-publish = "0.37.0"
-util-platform = "0.1.1"
+util-platform = "1.0.0"
 
 [plugins]
 kotlin-plugin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
@@ -26,4 +26,4 @@ ktor-client-js = { group = "io.ktor", name = "ktor-client-js", version.ref = "kt
 ktor-client-logging = { group = "io.ktor", name = "ktor-client-logging", version.ref = "ktor" }
 ktor-serialization-kotlinx-json = { group = "io.ktor", name = "ktor-serialization-kotlinx-json", version.ref = "ktor" }
 logback-classic = { group = "ch.qos.logback", name = "logback-classic", version.ref = "logback" }
-util-platform = { group = "dev.samoylenko", name = "util-platform", version.ref = "util-platform" }
+util-platform = { group = "dev.mosaify", name = "util-platform-classic", version.ref = "util-platform" }

@@ -1,6 +1,8 @@
 @file:Suppress("UnstableApiUsage")
 
-rootProject.name = "client-snyk"
+rootProject.name = "client-snyk-classic"
+
+includeBuild("../util-platform-classic")
 
 pluginManagement {
     repositories {

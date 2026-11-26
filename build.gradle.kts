@@ -6,13 +6,7 @@ group = "dev.samoylenko"
 version = "0.2.1"
 
 repositories {
-    mavenLocal()
     mavenCentral()
-
-    maven {
-        name = "Central Snapshots"
-        url = uri("https://central.sonatype.com/repository/maven-snapshots/")
-    }
 }
 
 plugins {
