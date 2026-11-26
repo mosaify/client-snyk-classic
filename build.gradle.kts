@@ -25,8 +25,9 @@ plugins {
 }
 
 kotlin {
+    jvmToolchain(providers.gradleProperty("versionOfJava").get().toInt())
+
     explicitApi()
-    jvmToolchain(21)
     withSourcesJar(publish = true)
 
     js {

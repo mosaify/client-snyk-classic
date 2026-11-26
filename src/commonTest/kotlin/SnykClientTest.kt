@@ -4,6 +4,7 @@ import dev.samoylenko.client.snyk.model.request.AggregatedIssuesRequest
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
+import kotlin.test.Ignore
 import kotlin.test.Test
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
@@ -11,6 +12,29 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.uuid.Uuid
 
+/**
+ * # A Test Idea.
+ *
+ * Idea to actually test against own repos: https://snyk.io/news/snyk-launches-secure-developer-program-deepening-investment-in-open-source/
+ *
+ * ## Formal Ways
+ *
+ * 1. [TAPP](https://snyk.io/partners/tapp/ "Snyk Technology Alliance Partners")
+ * 2. Or general [Partner](https://partners.snyk.io/English/ "Snyk Partner Connect")
+ *
+ * Option 2 offers an ongoing stream of dedicated materials including:
+ *
+ * - Onboarding + Implementation
+ * - Sales + Technical Certification
+ * - Deal Registration
+ * - GTM Planning.
+ *
+ * ## Reasons
+ *
+ * 1. Free account cannot access Enterprise API.
+ *
+ */
+@Ignore
 class SnykClientTest {
 
     companion object {
@@ -38,8 +62,10 @@ class SnykClientTest {
         val orgProjects = snykOrgs.take(MAX_TAKE).associateWith {
             snykClient.getOrgProjects(it.id)
                 // Remove unsupported projects of unsupported types
+                // FixMe: Is this backwards?!
                 .filterNot { projectInfo -> projectInfo.isSupportedByJiraApi() }
         }
+        // FixMe: Isn't this ALWAYS true?
         assertTrue("Must be at least one Snyk project to test with") { orgProjects.isNotEmpty() }
 
         orgProjects.forEach { (orgInfo, projects) ->
