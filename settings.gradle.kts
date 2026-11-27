@@ -25,4 +25,8 @@ dependencyResolutionManagement {
     repositories {
         mavenCentral()
     }
+    versionCatalogs {
+        create("ktor_libs")
+            .from("io.ktor:ktor-version-catalog:${providers.gradleProperty("versionOfKtor").get()}")
+    }
 }

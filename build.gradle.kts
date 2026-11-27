@@ -35,6 +35,9 @@ kotlin {
     }
 
     jvm {}
+    linuxX64()
+    macosArm64()
+    mingwX64()
 
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
     applyDefaultHierarchyTemplate {
@@ -52,14 +55,16 @@ kotlin {
         }
 
         commonMain.dependencies {
+            implementation(project.dependencies.platform(libs.kotlinx.coroutines.bom))
             api(libs.kotlinx.coroutines.core)
+            implementation(project.dependencies.platform(kotlin("bom")))
             api(libs.kotlinx.serialization.json)
 
-            implementation(libs.ktor.client.auth)
-            implementation(libs.ktor.client.content.negotiation)
-            implementation(libs.ktor.client.core)
-            implementation(libs.ktor.client.logging)
-            implementation(libs.ktor.serialization.kotlinx.json)
+            implementation(ktor_libs.client.auth)
+            implementation(ktor_libs.client.contentNegotiation)
+            implementation(ktor_libs.client.core)
+            implementation(ktor_libs.client.logging)
+            implementation(ktor_libs.serialization.kotlinx.json)
 
             implementation(libs.util.platform)
         }
@@ -76,7 +81,7 @@ kotlin {
         }
 
         jvmMain.dependencies {
-            implementation(libs.ktor.client.cio)
+            implementation(ktor_libs.client.cio)
         }
 
         jvmTest.dependencies {
@@ -86,7 +91,19 @@ kotlin {
         }
 
         jsMain.dependencies {
-            implementation(libs.ktor.client.js)
+            implementation(ktor_libs.client.js)
+        }
+
+        linuxMain.dependencies {
+            implementation(ktor_libs.client.curl)
+        }
+
+        macosMain.dependencies {
+            implementation(ktor_libs.client.darwin)
+        }
+
+        mingwMain.dependencies {
+            implementation(ktor_libs.client.winhttp)
         }
     }
 }
