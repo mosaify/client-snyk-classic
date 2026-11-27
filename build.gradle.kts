@@ -39,6 +39,13 @@ kotlin {
 
     jvm {}
 
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
+    applyDefaultHierarchyTemplate {
+        common {
+            group("klogging") { withJvm(); withJs() }
+        }
+    }
+
     sourceSets {
         all {
             languageSettings {
@@ -57,8 +64,11 @@ kotlin {
             implementation(libs.ktor.client.logging)
             implementation(libs.ktor.serialization.kotlinx.json)
 
-            implementation(libs.kotlin.logging)
             implementation(libs.util.platform)
+        }
+
+        getByName("kloggingMain").dependencies {
+            implementation(libs.klogging)
         }
 
         commonTest.dependencies {
@@ -76,7 +86,6 @@ kotlin {
             implementation(project.dependencies.platform(libs.junit.bom))
             implementation(project.dependencies.platform(libs.kotest.bom))
             implementation(libs.kotest.runner.junit6)
-            implementation(libs.logback.classic)
         }
 
         jsMain.dependencies {

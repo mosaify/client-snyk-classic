@@ -1,7 +1,7 @@
 import dev.samoylenko.client.snyk.Extensions.isSupportedByJiraApi
+import dev.samoylenko.client.snyk.PlatformLogging
 import dev.samoylenko.client.snyk.SnykClient
 import dev.samoylenko.client.snyk.model.request.AggregatedIssuesRequest
-import io.github.oshai.kotlinlogging.KotlinLogging
 import io.kotest.core.spec.style.FreeSpec
 import kotlinx.coroutines.delay
 import kotlin.test.assertNotEquals
@@ -95,7 +95,7 @@ class SnykClientFreeSpec : FreeSpec({
 }) {
 
     companion object {
-        private val logger = KotlinLogging.logger {}
+        private val logger = PlatformLogging
 
         private const val MAX_TAKE = 5
 

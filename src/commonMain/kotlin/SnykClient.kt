@@ -7,7 +7,6 @@ import dev.samoylenko.client.snyk.model.request.CreateNewOrganizationsBody
 import dev.samoylenko.client.snyk.model.request.IgnoreIssueRequest
 import dev.samoylenko.client.snyk.model.request.IgnoreReasonType
 import dev.samoylenko.client.snyk.model.response.*
-import io.github.oshai.kotlinlogging.KotlinLogging
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.plugins.*
@@ -44,7 +43,7 @@ public class SnykClient(
         const val TOKEN_TYPE_DEFAULT = "token"
         const val TOKEN_TYPE_FALLBACK = "bearer"
 
-        private val logger = KotlinLogging.logger {}
+        private val logger = PlatformLogging
 
         private val defaultJson = Json {
             // In
@@ -84,7 +83,7 @@ public class SnykClient(
                                         )
                                     }
                             }.onFailure {
-                                logger.warn(throwable = it) { "Could not read api key value from Snyk config file" }
+                                logger.warn(it) { "Could not read api key value from Snyk config file" }
                             }.getOrNull()
                         } else null
                     }
@@ -103,7 +102,12 @@ public class SnykClient(
     /** Direct access to the HTTP Client instance configured to use Snyk API */
     public val client: HttpClient = HttpClient {
         install(ContentNegotiation) { json(defaultJson) }
-        install(Logging) { level = LogLevel.INFO } // TODO: allow user set logging level
+        install(Logging) {
+            level = LogLevel.INFO
+            logger = object : Logger {
+                override fun log(message: String) = PlatformLogging.info { message }
+            }
+        } // TODO: allow user set logging level
         install(HttpRequestRetry) {
             retryOnException(maxRetries = 5, retryOnTimeout = true) // TODO: param
             exponentialDelay()
