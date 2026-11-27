@@ -14,6 +14,8 @@ plugins {
 
     alias(libs.plugins.kotlin.plugin.multiplatform)
     alias(libs.plugins.kotlin.plugin.serialization)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.kotest)
 
     alias(libs.plugins.maven.publish)
 }
@@ -61,7 +63,9 @@ kotlin {
 
         commonTest.dependencies {
             implementation(kotlin("test"))
-            implementation(libs.kotlinx.coroutines.test)
+            implementation(project.dependencies.platform(libs.kotest.bom))
+            implementation(libs.kotest.framework.engine)
+            implementation(libs.kotest.assertions.core)
         }
 
         jvmMain.dependencies {
@@ -69,6 +73,9 @@ kotlin {
         }
 
         jvmTest.dependencies {
+            implementation(project.dependencies.platform(libs.junit.bom))
+            implementation(project.dependencies.platform(libs.kotest.bom))
+            implementation(libs.kotest.runner.junit6)
             implementation(libs.logback.classic)
         }
 
@@ -76,6 +83,10 @@ kotlin {
             implementation(libs.ktor.client.js)
         }
     }
+}
+
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
 }
 
 signing {

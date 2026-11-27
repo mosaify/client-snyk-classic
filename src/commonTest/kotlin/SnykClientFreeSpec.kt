@@ -2,10 +2,8 @@ import dev.samoylenko.client.snyk.Extensions.isSupportedByJiraApi
 import dev.samoylenko.client.snyk.SnykClient
 import dev.samoylenko.client.snyk.model.request.AggregatedIssuesRequest
 import io.github.oshai.kotlinlogging.KotlinLogging
+import io.kotest.core.spec.style.FreeSpec
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.test.runTest
-import kotlin.test.Ignore
-import kotlin.test.Test
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
@@ -34,19 +32,9 @@ import kotlin.uuid.Uuid
  * 1. Free account cannot access Enterprise API.
  *
  */
-@Ignore
-class SnykClientTest {
+class SnykClientFreeSpec : FreeSpec({
 
-    companion object {
-        private val logger = KotlinLogging.logger {}
-
-        private const val MAX_TAKE = 5
-
-        private val snykClient = SnykClient()
-    }
-
-    @Test
-    fun smokeTest() = runTest(timeout = 5.minutes) {
+    "smokeTest".config(enabled = false, timeout = 5.minutes) {
 
         // Test getting orgs
         val snykOrgs = snykClient.getOrgs()
@@ -77,11 +65,9 @@ class SnykClientTest {
                 }
         }
 
-        var issueCount = 0
-        var jiraIssueCount = 0
-
-        orgProjects.asIterable().take(MAX_TAKE).forEach { (orgInfo, projects) ->
-            projects.asIterable().take(MAX_TAKE).forEach { project ->
+        val (issueCount, _) = orgProjects.asSequence().asIterable().take(MAX_TAKE)
+            .flatMap { (orgInfo, projects) -> projects.take(MAX_TAKE).map { orgInfo to it } }
+            .map { (orgInfo, project) ->
 
                 // Rate limiting
                 delay(50.milliseconds)
@@ -100,11 +86,19 @@ class SnykClientTest {
 
                 logger.info { "${project.attributes.name} :: ${projectIssuesAggregated.size} issues ::  ${projectJiraIssues.size} in JIRA" }
 
-                issueCount += projectIssuesAggregated.size
-                jiraIssueCount += projectJiraIssues.size
+                projectIssuesAggregated.size to projectJiraIssues.size
             }
-        }
+            .fold(0 to 0) { (issues, jira), (i, j) -> issues + i to jira + j }
 
         assertTrue("Must be at least one issue to test with") { issueCount > 0 }
+    }
+}) {
+
+    companion object {
+        private val logger = KotlinLogging.logger {}
+
+        private const val MAX_TAKE = 5
+
+        private val snykClient by lazy { SnykClient() }
     }
 }
