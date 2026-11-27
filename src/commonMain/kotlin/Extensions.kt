@@ -1,6 +1,6 @@
-package dev.samoylenko.client.snyk
+package dev.mosaify.client.snyk
 
-import dev.samoylenko.client.snyk.model.response.ProjectInfo
+import dev.mosaify.client.snyk.model.response.ProjectInfo
 
 public object Extensions {
     // Enum: https://docs.snyk.io/snyk-api/api-endpoints-index-and-tips/project-type-responses-from-the-api

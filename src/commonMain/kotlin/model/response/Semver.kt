@@ -1,6 +1,6 @@
-package dev.samoylenko.client.snyk.model.response
+package dev.mosaify.client.snyk.model.response
 
-import dev.samoylenko.client.snyk.model.response.serialization.FlexibleStringListSerializer
+import dev.mosaify.client.snyk.model.response.serialization.FlexibleStringListSerializer
 import kotlinx.serialization.Serializable
 
 @Serializable

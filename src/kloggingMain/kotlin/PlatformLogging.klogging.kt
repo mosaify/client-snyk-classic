@@ -1,4 +1,4 @@
-package dev.samoylenko.client.snyk
+package dev.mosaify.client.snyk
 
 import io.klogging.config.ANSI_INFO
 import io.klogging.config.loggingConfiguration
@@ -6,7 +6,7 @@ import io.klogging.noCoLogger
 
 @Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING")
 internal actual object PlatformLogging : PlatformLogger() {
-    private val rootLogger = noCoLogger("client-snyk-classic")
+    private val rootLogger = noCoLogger(About.NAME)
 
     init {
         loggingConfiguration { ANSI_INFO() }

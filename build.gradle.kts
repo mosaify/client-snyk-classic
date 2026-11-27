@@ -2,9 +2,6 @@ import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnLockMismatchReport
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootEnvSpec
 
-group = "dev.samoylenko"
-version = "0.2.1"
-
 repositories {
     mavenCentral()
 }
@@ -108,14 +105,14 @@ mavenPublishing {
     publishToMavenCentral()
 
     pom {
-        name = "Snyk Client - Kotlin Multiplatform"
+        name = "client-snyk-classic"
         description = "A Snyk REST API Client library (Kotlin Multiplatform)"
-        url = "https://github.com/samoylenko/client-snyk"
+        url = "https://github.com/mosaify/client-snyk-classic"
 
         licenses {
             license {
                 name = "The MIT License"
-                url = "https://github.com/samoylenko/client-snyk/blob/main/LICENSE"
+                url = "https://github.com/mosaify/client-snyk-classic/blob/main/LICENSE"
             }
         }
 
@@ -124,13 +121,21 @@ mavenPublishing {
                 id = "samoylenko"
                 name = "Michael Samoylenko"
                 url = "https://github.com/samoylenko"
+                roles.add("owner")
+            }
+        }
+
+        contributors {
+            contributor {
+                name = "Vadim Kuhay"
+                url = "https://github.com/rdd13r"
             }
         }
 
         scm {
-            url = "https://github.com/samoylenko/client-snyk"
-            connection = "scm:git:git://github.com/samoylenko/client-snyk.git"
-            developerConnection = "scm:git:ssh://git@github.com:samoylenko/client-snyk.git"
+            url = "https://github.com/mosaify/client-snyk-classic"
+            connection = "scm:git:git://github.com/mosaify/client-snyk-classic.git"
+            developerConnection = "scm:git:ssh://git@github.com:mosaify/client-snyk-classic.git"
         }
     }
 }

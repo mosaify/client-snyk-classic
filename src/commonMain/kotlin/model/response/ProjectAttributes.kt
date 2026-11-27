@@ -1,9 +1,9 @@
-package dev.samoylenko.client.snyk.model.response
+package dev.mosaify.client.snyk.model.response
 
-import kotlin.time.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
+import kotlin.time.Instant
 
 @Serializable
 public data class ProjectAttributes(

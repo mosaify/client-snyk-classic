@@ -1,4 +1,4 @@
-package dev.samoylenko.client.snyk.model.response
+package dev.mosaify.client.snyk.model.response
 
 import kotlin.time.Instant
 

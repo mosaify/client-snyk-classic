@@ -1,4 +1,4 @@
-package dev.samoylenko.client.snyk
+package dev.mosaify.client.snyk
 
 internal abstract class PlatformLogger {
     open fun debug(message: () -> String) = println(message())

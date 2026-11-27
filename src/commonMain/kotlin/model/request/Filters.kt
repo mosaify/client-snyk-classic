@@ -1,4 +1,4 @@
-package dev.samoylenko.client.snyk.model.request
+package dev.mosaify.client.snyk.model.request
 
 import kotlinx.serialization.Serializable
 

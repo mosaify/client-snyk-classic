@@ -1,12 +1,12 @@
-package dev.samoylenko.client.snyk
+package dev.mosaify.client.snyk
 
+import dev.mosaify.client.snyk.model.request.AggregatedIssuesRequest
+import dev.mosaify.client.snyk.model.request.CreateNewOrganizationsBody
+import dev.mosaify.client.snyk.model.request.IgnoreIssueRequest
+import dev.mosaify.client.snyk.model.request.IgnoreReasonType
+import dev.mosaify.client.snyk.model.response.*
 import dev.mosaify.util.platform.Extensions.readText
 import dev.mosaify.util.platform.PlatformUtils
-import dev.samoylenko.client.snyk.model.request.AggregatedIssuesRequest
-import dev.samoylenko.client.snyk.model.request.CreateNewOrganizationsBody
-import dev.samoylenko.client.snyk.model.request.IgnoreIssueRequest
-import dev.samoylenko.client.snyk.model.request.IgnoreReasonType
-import dev.samoylenko.client.snyk.model.response.*
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.plugins.*

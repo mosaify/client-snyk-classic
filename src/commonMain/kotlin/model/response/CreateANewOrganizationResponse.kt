@@ -1,7 +1,7 @@
-package dev.samoylenko.client.snyk.model.response
+package dev.mosaify.client.snyk.model.response
 
-import kotlin.time.Instant
 import kotlinx.serialization.Serializable
+import kotlin.time.Instant
 
 @Serializable
 public data class CreateANewOrganizationResponse(

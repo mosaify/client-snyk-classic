@@ -1,6 +1,5 @@
-package dev.samoylenko.client.snyk.model.request
+package dev.mosaify.client.snyk.model.request
 
-import kotlin.Boolean
 import kotlinx.serialization.Serializable
 
 @Serializable

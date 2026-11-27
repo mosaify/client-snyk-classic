@@ -12,6 +12,6 @@ Currently only supports JVM and NodeJS platforms.
 [source,kotlin]
 ----
 dependencies {
-    implementation("dev.samoylenko:client-snyk:0.2.1")
+    implementation("dev.mosaify:client-snyk-classic:1.0.0")
 }
 ----

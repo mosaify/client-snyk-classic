@@ -1,4 +1,4 @@
-import dev.samoylenko.client.snyk.SnykClient
+import dev.mosaify.client.snyk.SnykClient
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FreeSpec
 import io.kotest.matchers.collections.shouldContain

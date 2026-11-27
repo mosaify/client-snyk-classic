@@ -1,7 +1,7 @@
-import dev.samoylenko.client.snyk.Extensions.isSupportedByJiraApi
-import dev.samoylenko.client.snyk.PlatformLogging
-import dev.samoylenko.client.snyk.SnykClient
-import dev.samoylenko.client.snyk.model.request.AggregatedIssuesRequest
+import dev.mosaify.client.snyk.Extensions.isSupportedByJiraApi
+import dev.mosaify.client.snyk.PlatformLogging
+import dev.mosaify.client.snyk.SnykClient
+import dev.mosaify.client.snyk.model.request.AggregatedIssuesRequest
 import io.kotest.core.spec.style.FreeSpec
 import kotlinx.coroutines.delay
 import kotlin.test.assertNotEquals

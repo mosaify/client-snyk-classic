@@ -1,12 +1,8 @@
-package dev.samoylenko.client.snyk.model.response.serialization
+package dev.mosaify.client.snyk.model.response.serialization
 
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.JsonTransformingSerializer
-import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.*
 
 public object FlexibleStringListSerializer :
     JsonTransformingSerializer<List<String>>(ListSerializer(String.serializer())) {
