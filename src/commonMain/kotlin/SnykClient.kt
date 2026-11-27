@@ -105,9 +105,10 @@ public class SnykClient(
         install(Logging) {
             level = LogLevel.INFO
             logger = object : Logger {
-                override fun log(message: String) = PlatformLogging.info { message }
+                override fun log(message: String) = PlatformLogging.trace { message }
             }
-        } // TODO: allow user set logging level
+            filter { PlatformLogging.isTraceEnabled }
+        }
         install(HttpRequestRetry) {
             retryOnException(maxRetries = 5, retryOnTimeout = true) // TODO: param
             exponentialDelay()
