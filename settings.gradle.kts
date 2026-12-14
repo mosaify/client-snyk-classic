@@ -2,7 +2,7 @@
 
 rootProject.name = "client-snyk-classic"
 
-if (gradle.parent == null) includeBuild("../util-platform-classic")
+includeBuild("../util-platform-classic")
 
 pluginManagement {
     repositories {
